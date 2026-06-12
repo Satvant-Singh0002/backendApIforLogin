@@ -12,6 +12,11 @@ document.getElementById('signupForm').addEventListener('submit',async (e)=>{
         console.log(response.data);
 
     }catch(error){
+         if (error.response.status === 409) {
+        alert("User already exists");
+    } else {
+        alert("Something went wrong");
+    }
         console.log('Error signing up:',error);
 
     }
