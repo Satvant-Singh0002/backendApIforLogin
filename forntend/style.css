@@ -1,3 +1,4 @@
+
 *{
     margin:0;
     padding:0;
@@ -16,17 +17,13 @@ body{
         #1e293b,
         #312e81
     );
-    overflow:hidden;
 }
 
-
-
-/* Glass Card */
-
-#signupForm{
+/* Common Form Style */
+#signupForm,
+#loginForm{
     width:400px;
     padding:40px;
-
     background:rgba(255,255,255,0.08);
     backdrop-filter:blur(25px);
     -webkit-backdrop-filter:blur(25px);
@@ -41,31 +38,22 @@ body{
     display:flex;
     flex-direction:column;
     gap:18px;
-
-    position:relative;
-    z-index:10;
 }
 
-#signupForm h2{
+/* Heading */
+#signupForm h2,
+#loginForm h2{
     color:white;
     text-align:center;
     font-size:32px;
-    margin-bottom:5px;
-}
-
-#signupForm p{
-    color:rgba(255,255,255,0.7);
-    text-align:center;
-    margin-bottom:15px;
 }
 
 /* Inputs */
-
-#signupForm input{
+#signupForm input,
+#loginForm input{
     padding:15px 18px;
     border:none;
     outline:none;
-
     border-radius:14px;
 
     background:rgba(255,255,255,0.1);
@@ -74,22 +62,23 @@ body{
     color:white;
     font-size:15px;
 
-    transition:.3s;
+    transition:0.3s;
 }
 
-#signupForm input::placeholder{
+#signupForm input::placeholder,
+#loginForm input::placeholder{
     color:rgba(255,255,255,0.6);
 }
 
-#signupForm input:focus{
+#signupForm input:focus,
+#loginForm input:focus{
     border-color:#00f5ff;
     box-shadow:0 0 15px rgba(0,245,255,0.5);
-    transform:scale(1.02);
 }
 
-/* Button */
-
-#signupForm button{
+/* Buttons */
+#signupForm button,
+#loginForm button{
     padding:15px;
     border:none;
     border-radius:14px;
@@ -105,18 +94,38 @@ body{
     font-weight:600;
     cursor:pointer;
 
-    transition:.3s;
+    transition:0.3s;
 }
 
-#signupForm button:hover{
+#signupForm button:hover,
+#loginForm button:hover{
     transform:translateY(-3px);
+
     box-shadow:
     0 10px 25px rgba(0,245,255,0.4);
 }
 
-/* Animation */
+/* Login Link */
+#loginForm p{
+    text-align:center;
+    color:white;
+    margin-top:10px;
+}
 
-#signupForm{
+#loginForm a{
+    color:#00f5ff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+#loginForm a:hover{
+    text-decoration:underline;
+    color:white;
+}
+
+/* Floating Animation */
+#signupForm,
+#loginForm{
     animation:float 4s ease-in-out infinite;
 }
 
@@ -124,6 +133,7 @@ body{
     0%,100%{
         transform:translateY(0);
     }
+
     50%{
         transform:translateY(-10px);
     }
